@@ -828,9 +828,7 @@ export function SearchView() {
                   {entity.type === "company" ? <Building2 /> : <FileText />}
                 </span>
                 <span className="search-copy">
-                  <span
-                    dangerouslySetInnerHTML={{ __html: entity.highlight }}
-                  />
+                  <span>{highlightMatch(entity.name, q)}</span>
                   <small>
                     {entity.type} · {entity.jurisdiction} ·{" "}
                     {entity.identifiers.registration_number ||
@@ -850,5 +848,19 @@ export function SearchView() {
         </Card>
       </div>
     </div>
+  );
+}
+
+function highlightMatch(name: string, query: string) {
+  if (!query) return name;
+  const start = name.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());
+  if (start < 0) return name;
+  const end = start + query.length;
+  return (
+    <>
+      {name.slice(0, start)}
+      <mark>{name.slice(start, end)}</mark>
+      {name.slice(end)}
+    </>
   );
 }

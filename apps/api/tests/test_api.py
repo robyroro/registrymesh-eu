@@ -53,6 +53,12 @@ def test_workspace_isolation_excludes_foreign_entity(client):
     assert result["total"] == 0
 
 
+def test_search_api_returns_data_without_renderable_html(client):
+    result = client.get("/api/v1/search?q=North").json()
+    assert result["items"]
+    assert all("highlight" not in item for item in result["items"])
+
+
 def test_every_seeded_relationship_has_provenance():
     with SessionLocal() as db:
         rows = db.query(Relationship).all()

@@ -336,7 +336,10 @@ export function InvestigationOverview({ id }: { id: string }) {
             <Badge tone={item.status === "active" ? "green" : "amber"}>
               {item.status.replaceAll("_", " ")}
             </Badge>
-            <Link className="primary-button" href="/reports">
+            <Link
+              className="primary-button"
+              href={`/reports?investigation_id=${item.id}`}
+            >
               <FileCheck2 />
               Build report
             </Link>
