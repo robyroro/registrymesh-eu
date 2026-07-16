@@ -13,7 +13,7 @@
     "screenshots": "playwright test e2e/screenshots.spec.ts --project=chromium"
   },
   "dependencies": {
-    "@dagrejs/dagre": "1.1.5",
+    "@dagrejs/dagre": "3.0.0",
     "@hookform/resolvers": "5.0.1",
     "@registrymesh/shared": "workspace:*",
     "@registrymesh/ui": "workspace:*",
