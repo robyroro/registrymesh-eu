@@ -11,10 +11,10 @@ dev:
 	docker compose up --build
 
 seed:
-	python apps/api/scripts/seed.py
+	PYTHONPATH=apps/api:packages/entity-resolution python apps/api/scripts/seed.py
 
 test:
-	python -m pytest apps/api/tests packages/entity-resolution/tests
+	PYTHONPATH=apps/api:packages/entity-resolution python -m pytest apps/api/tests packages/entity-resolution/tests
 	pnpm test
 
 test-e2e:
@@ -35,5 +35,5 @@ docs:
 	python scripts/validate_docs.py
 
 reset:
-	python apps/api/scripts/reset.py
-	python apps/api/scripts/seed.py
+	PYTHONPATH=apps/api:packages/entity-resolution python apps/api/scripts/reset.py
+	PYTHONPATH=apps/api:packages/entity-resolution python apps/api/scripts/seed.py
