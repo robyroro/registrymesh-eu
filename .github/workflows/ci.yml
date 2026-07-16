@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r apps/api/requirements-dev.txt
       - run: ruff check apps/api packages/entity-resolution
@@ -37,7 +37,7 @@ jobs:
         with: { version: 11.9.0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12", cache: pip }
       - run: pnpm install --frozen-lockfile
       - run: pip install -r apps/api/requirements-dev.txt
@@ -56,6 +56,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: python scripts/validate_docs.py
