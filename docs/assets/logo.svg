@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="160" viewBox="0 0 680 160" role="img" aria-labelledby="title desc">
+  <title id="title">RegistryMesh EU</title><desc id="desc">A source fingerprint connected to three public-record nodes.</desc>
+  <rect width="680" height="160" rx="28" fill="#102b3b"/><rect x="28" y="28" width="104" height="104" rx="28" fill="#098e9e"/>
+  <path d="M54 84c0-23 15-38 26-38s26 15 26 38M63 93c0-20 8-31 17-31s17 11 17 31M72 101c0-16 3-23 8-23s8 7 8 23M80 51v60" fill="none" stroke="#e9fbfd" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="109" cy="52" r="7" fill="#ffd36a"/><circle cx="116" cy="107" r="7" fill="#88e1c1"/><path d="M101 58l10 42" stroke="#d9f5f7" stroke-width="3"/>
+  <text x="160" y="94" font-family="Inter,system-ui,sans-serif" font-size="47" font-weight="700" fill="#f4f8fa">RegistryMesh <tspan fill="#56c4d0">EU</tspan></text>
+  <text x="162" y="119" font-family="Inter,system-ui,sans-serif" font-size="14" letter-spacing="2" fill="#94acbb">FOLLOW THE RECORD · VERIFY THE CONNECTION</text>
+</svg>

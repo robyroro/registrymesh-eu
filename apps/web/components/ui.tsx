@@ -1,0 +1,17 @@
+import { AlertTriangle, CheckCircle2, ChevronRight, CircleDot, Database, ExternalLink, FileSearch2, LoaderCircle, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+
+export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?: string; title: string; description?: string; actions?: React.ReactNode }) {
+  return <header className="page-header"><div>{eyebrow && <p className="eyebrow">{eyebrow}</p>}<h1>{title}</h1>{description && <p>{description}</p>}</div>{actions && <div className="page-actions">{actions}</div>}</header>;
+}
+export function Badge({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "blue" | "amber" | "green" | "red" | "cyan" }) { return <span className={`badge badge-${tone}`}><CircleDot />{children}</span>; }
+export function Confidence({ value }: { value: number }) { const pct = value <= 1 ? Math.round(value * 100) : Math.round(value); return <span className={`confidence ${pct >= 90 ? "high" : pct >= 70 ? "medium" : "low"}`}><span style={{ width: `${pct}%` }} />{pct}%</span>; }
+export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) { return <section className={`card ${className}`}>{children}</section>; }
+export function CardHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: React.ReactNode }) { return <div className="card-header"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>{action}</div>; }
+export function Loading({ label = "Loading verified workspace data…" }: { label?: string }) { return <div className="state-panel" role="status"><LoaderCircle className="spin" /><b>{label}</b><span>Sources and provenance are being resolved.</span></div>; }
+export function ErrorState({ message = "The requested data could not be loaded." }: { message?: string }) { return <div className="state-panel state-error" role="alert"><AlertTriangle /><b>Something needs attention</b><span>{message}</span></div>; }
+export function EmptyState({ title, description, action }: { title: string; description: string; action?: React.ReactNode }) { return <div className="state-panel"><FileSearch2 /><b>{title}</b><span>{description}</span>{action}</div>; }
+export function SourceLink({ source, href }: { source: { title: string; publisher?: string; file_hash?: string; accessed_at?: string }; href?: string }) { return <Link href={href || "/sources/featured"} className="source-link"><span className="source-icon"><Database /></span><span><b>{source.title}</b><small>{source.publisher || "Public source"}{source.accessed_at ? ` · accessed ${new Date(source.accessed_at).toLocaleDateString()}` : ""}</small>{source.file_hash && <code>SHA-256 {source.file_hash.slice(0, 20)}…</code>}</span><ChevronRight /></Link>; }
+export function VerificationLabel({ state }: { state: string }) { const verified = ["verified", "human_confirmed"].includes(state); return <Badge tone={verified ? "green" : state.includes("unverified") || state.includes("review") ? "amber" : "blue"}>{verified ? <CheckCircle2 /> : <AlertTriangle />}{state.replaceAll("_", " ")}</Badge>; }
+export function ProvenanceNotice() { return <div className="provenance-notice"><ShieldCheck /><p><b>Provenance enforced</b><span>Every visible connection below includes a source record or an explicit unverified-inference label.</span></p></div>; }
+export function ExternalAction({ children }: { children: React.ReactNode }) { return <button className="secondary-button">{children}<ExternalLink /></button>; }

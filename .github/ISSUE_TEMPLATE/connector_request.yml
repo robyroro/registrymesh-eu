@@ -1,0 +1,23 @@
+name: Connector request
+description: Propose a lawful public-data adapter
+body:
+  - type: input
+    id: publisher
+    attributes: { label: Official publisher and source URL }
+    validations: { required: true }
+  - type: input
+    id: jurisdiction
+    attributes: { label: Jurisdiction }
+    validations: { required: true }
+  - type: textarea
+    id: license
+    attributes: { label: License, access terms, and rate limits }
+    validations: { required: true }
+  - type: textarea
+    id: fields
+    attributes: { label: Available identifiers, fields, and update cadence }
+    validations: { required: true }
+  - type: textarea
+    id: privacy
+    attributes: { label: Personal-data and ethical assessment }
+    validations: { required: true }

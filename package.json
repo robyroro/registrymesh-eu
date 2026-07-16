@@ -1,0 +1,21 @@
+{
+  "name": "registrymesh-eu",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "engines": { "node": ">=22", "pnpm": ">=10" },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "test:e2e": "pnpm --filter @registrymesh/web test:e2e",
+    "screenshots": "pnpm --filter @registrymesh/web screenshots",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "3.5.3",
+    "turbo": "2.5.0"
+  }
+}

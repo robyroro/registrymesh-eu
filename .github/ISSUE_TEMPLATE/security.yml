@@ -1,0 +1,6 @@
+name: Security report
+description: Do not disclose vulnerabilities publicly
+body:
+  - type: markdown
+    attributes:
+      value: "Stop here. Please follow SECURITY.md and report privately to security@registrymesh.eu. Do not submit this public form."

@@ -1,0 +1,11 @@
+name: Documentation issue
+description: Report missing, incorrect, or inaccessible documentation
+body:
+  - type: input
+    id: page
+    attributes: { label: Document or section }
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes: { label: What should change? }
+    validations: { required: true }
