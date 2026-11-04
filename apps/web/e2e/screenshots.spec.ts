@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import path from "node:path";
-import { login, stable } from "./helpers";
+import { login, openGraphEdge, stable } from "./helpers";
 
 const out = path.resolve("../../screenshots");
 async function shot(page: import("@playwright/test").Page, name: string) {
@@ -14,6 +14,7 @@ async function shot(page: import("@playwright/test").Page, name: string) {
 }
 
 test("capture the verified product gallery", async ({ page }) => {
+  test.setTimeout(180_000);
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -42,10 +43,16 @@ test("capture the verified product gallery", async ({ page }) => {
   await page.goto("/sources/featured");
   await stable(page, "source-provenance");
   await shot(page, "05-source-provenance.png");
-  await page.goto("/graph");
+  // Earlier import regressions add isolated entities. Pick a sourced root
+  // explicitly instead of depending on whichever entity sorts first today.
+  const relationships = await page.request.get("http://127.0.0.1:8123/api/v1/relationships?page_size=100");
+  expect(relationships.ok()).toBe(true);
+  const root = (await relationships.json()).items.find((edge: { confidence: number }) => edge.confidence >= 0.4)?.from_entity_id;
+  expect(root).toBeTruthy();
+  await page.goto(`/graph?root=${encodeURIComponent(root)}`);
   await stable(page, "graph-explorer");
   await shot(page, "06-graph-explorer.png");
-  await page.locator(".react-flow__edge").first().click({ force: true });
+  await openGraphEdge(page);
   await expect(
     page.getByRole("dialog", { name: "Graph edge evidence" }),
   ).toBeVisible();

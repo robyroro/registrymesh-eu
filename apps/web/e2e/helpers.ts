@@ -14,3 +14,19 @@ export async function stable(page: Page, marker: string) {
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => document.fonts.ready);
 }
+
+export async function openGraphEdge(page: Page) {
+  const edge = page.locator(".react-flow__edge-interaction").first();
+  await expect(edge).toBeVisible();
+  // The bounding-box center of a curved SVG edge may be empty space. Click
+  // the actual midpoint of its interaction path, without forcing a miss.
+  const point = await edge.evaluate((element) => {
+    const path = element as SVGPathElement;
+    const midpoint = path.getPointAtLength(path.getTotalLength() / 2);
+    const transform = path.getScreenCTM();
+    if (!transform) throw new Error("Graph edge has no screen transform");
+    const screenPoint = new DOMPoint(midpoint.x, midpoint.y).matrixTransform(transform);
+    return { x: screenPoint.x, y: screenPoint.y };
+  });
+  await page.mouse.click(point.x, point.y);
+}

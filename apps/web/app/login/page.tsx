@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Eye, EyeOff, Fingerprint, LockKeyhole, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { api } from "@/lib/api";
 
@@ -11,12 +12,13 @@ const schema = z.object({ email: z.string().email(), password: z.string().min(8)
 type FormData = z.infer<typeof schema>;
 
 export default function LoginPage() {
+  const router = useRouter();
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState("");
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormData>({ resolver: zodResolver(schema), defaultValues: { email: "demo@registrymesh.local", password: "DemoAccess!2026" } });
   const submit = async (values: FormData) => {
     setError("");
-    try { await api("/api/v1/auth/login", { method: "POST", body: JSON.stringify(values) }); window.location.href = "/dashboard"; }
+    try { await api("/api/v1/auth/login", { method: "POST", body: JSON.stringify(values) }); router.replace("/dashboard"); router.refresh(); }
     catch (exception) { setError(exception instanceof Error ? exception.message : "Login failed"); }
   };
   return <main className="login-shell">
