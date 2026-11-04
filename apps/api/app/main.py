@@ -292,7 +292,7 @@ def search(q: str = Query(min_length=1, max_length=200), entity_type: str | None
         reason = "Canonical name contains the query" if q.casefold() in entity.name.casefold() else "Normalized or alias-like name matched"
         for label, value in entity.identifiers.items():
             if q.casefold() == str(value).casefold(): reason = f"Exact {label.replace('_', ' ')} match"
-        results.append({**serialize_entity(entity), "match_reason": reason, "highlight": re.sub(re.escape(q), lambda m: f"<mark>{m.group(0)}</mark>", entity.name, flags=re.I)})
+        results.append({**serialize_entity(entity), "match_reason": reason})
     return {"items": results, "query": q, "page": page, "page_size": page_size, "total": total, "pages": math.ceil(total / page_size), "suggestions": [e.name for e in items[:5]]}
 
 

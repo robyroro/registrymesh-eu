@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { can, Role } from "@/lib/roles";
@@ -166,6 +166,7 @@ export function InvestigationsView() {
 
 function CreateDialog({ onClose }: { onClose: () => void }) {
   const client = useQueryClient();
+  const router = useRouter();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [question, setQuestion] = useState("");
@@ -184,7 +185,7 @@ function CreateDialog({ onClose }: { onClose: () => void }) {
       }),
     onSuccess: (data) => {
       client.invalidateQueries({ queryKey: ["investigations"] });
-      window.location.href = `/investigations/${data.id}`;
+      router.push(`/investigations/${data.id}`);
     },
   });
   return (
@@ -336,7 +337,10 @@ export function InvestigationOverview({ id }: { id: string }) {
             <Badge tone={item.status === "active" ? "green" : "amber"}>
               {item.status.replaceAll("_", " ")}
             </Badge>
-            <Link className="primary-button" href="/reports">
+            <Link
+              className="primary-button"
+              href={`/reports?investigation_id=${item.id}`}
+            >
               <FileCheck2 />
               Build report
             </Link>

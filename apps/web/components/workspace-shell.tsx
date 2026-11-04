@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Activity, Bell, BookOpenCheck, Boxes, ChevronDown, CircleGauge, DatabaseZap, FileClock, Fingerprint, GitCompareArrows, Menu, Moon, Network, Search, Settings, ShieldCheck, Sun, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/app/providers";
 import { ApiError, api } from "@/lib/api";
@@ -12,11 +12,12 @@ type Me = { id: string; display_name: string; email: string; role: string; works
 
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { t, locale, setLocale } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const me = useQuery({ queryKey: ["me"], queryFn: () => api<Me>("/api/v1/auth/me"), retry: false });
-  useEffect(() => { if (me.error instanceof ApiError && me.error.status === 401) window.location.href = "/login"; }, [me.error]);
+  useEffect(() => { if (me.error instanceof ApiError && me.error.status === 401) router.replace("/login"); }, [me.error, router]);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   const nav = [
     { href: "/dashboard", label: t("dashboard"), icon: CircleGauge },

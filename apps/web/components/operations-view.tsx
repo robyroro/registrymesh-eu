@@ -767,10 +767,13 @@ function ImportResults({
   );
 }
 
-export function TimelineView() {
+export function TimelineView({ entityId = "" }: { entityId?: string }) {
   const query = useQuery({
-    queryKey: ["timeline"],
-    queryFn: () => api<any>("/api/v1/timeline"),
+    queryKey: ["timeline", entityId],
+    queryFn: () =>
+      api<any>(
+        `/api/v1/timeline${entityId ? `?entity_id=${encodeURIComponent(entityId)}` : ""}`,
+      ),
   });
   const [type, setType] = useState("");
   const [search, setSearch] = useState("");
@@ -909,11 +912,18 @@ function eventIcon(type: string) {
   return <Activity />;
 }
 
-export function EvidenceView() {
+export function EvidenceView({
+  investigationId = "",
+}: {
+  investigationId?: string;
+}) {
   const client = useQueryClient();
   const evidence = useQuery({
-    queryKey: ["evidence"],
-    queryFn: () => api<any>("/api/v1/evidence"),
+    queryKey: ["evidence", investigationId],
+    queryFn: () =>
+      api<any>(
+        `/api/v1/evidence${investigationId ? `?investigation_id=${encodeURIComponent(investigationId)}` : ""}`,
+      ),
   });
   const investigations = useQuery({
     queryKey: ["investigations"],
@@ -927,12 +937,14 @@ export function EvidenceView() {
   const [title, setTitle] = useState("");
   const [search, setSearch] = useState("");
   const [reviewState, setReviewState] = useState("");
+  const selectedInvestigationId =
+    investigationId || investigations.data?.items[0]?.id;
   const create = useMutation({
     mutationFn: () =>
       api("/api/v1/evidence", {
         method: "POST",
         body: JSON.stringify({
-          investigation_id: investigations.data.items[0].id,
+          investigation_id: selectedInvestigationId,
           title,
           description: "Saved from the evidence library.",
           source_document_id: sources.data.items[0].id,
@@ -1100,7 +1112,12 @@ export function EvidenceView() {
               </button>
               <button
                 className="primary-button"
-                disabled={title.length < 3 || create.isPending}
+                disabled={
+                  title.length < 3 ||
+                  create.isPending ||
+                  !selectedInvestigationId ||
+                  !sources.data?.items[0]
+                }
                 onClick={() => create.mutate()}
               >
                 {create.isPending ? "Saving…" : "Save evidence"}
@@ -1113,23 +1130,32 @@ export function EvidenceView() {
   );
 }
 
-export function ReportsView() {
+export function ReportsView({
+  investigationId = "",
+}: {
+  investigationId?: string;
+}) {
   const investigations = useQuery({
     queryKey: ["investigations"],
     queryFn: () => api<any>("/api/v1/investigations"),
   });
   const [format, setFormat] = useState("pdf");
   const [report, setReport] = useState<any>();
+  const item =
+    investigations.data?.items.find(
+      (investigation: any) => investigation.id === investigationId,
+    ) || investigations.data?.items[0];
   const generate = useMutation({
-    mutationFn: () =>
-      api<any>(`/api/v1/reports/${investigations.data.items[0].id}`, {
+    mutationFn: () => {
+      if (!item) throw new Error("No investigation is available to report.");
+      return api<any>(`/api/v1/reports/${item.id}`, {
         method: "POST",
         body: JSON.stringify({ format }),
-      }),
+      });
+    },
     onSuccess: setReport,
   });
   if (investigations.isLoading) return <Loading />;
-  const item = investigations.data?.items[0];
   return (
     <div data-page="report-builder">
       <PageHeader
@@ -1258,7 +1284,7 @@ export function ReportsView() {
               <button
                 className="primary-button report-generate"
                 onClick={() => generate.mutate()}
-                disabled={generate.isPending}
+                disabled={generate.isPending || !item}
               >
                 {generate.isPending
                   ? "Rendering report…"
