@@ -46,7 +46,7 @@ test("5. inspect company source provenance", async ({ page }) => {
 test("6. explore a graph and inspect an edge", async ({ page }) => {
   await page.goto("/graph");
   await stable(page, "graph-explorer");
-  await page.locator(".react-flow__edge").first().click({ force: true });
+  await page.locator(".react-flow__edge").first().dispatchEvent("click");
   await expect(page.getByRole("dialog", { name: "Graph edge evidence" })).toBeVisible();
 });
 
