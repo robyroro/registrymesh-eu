@@ -29,7 +29,7 @@ jobs:
       - run: ruff check apps/api packages/entity-resolution
       - run: PYTHONPATH=apps/api:packages/entity-resolution pytest apps/api/tests packages/entity-resolution/tests --cov=apps/api/app --cov=packages/entity-resolution/registrymesh_er
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [frontend, backend]
     steps:
       - uses: actions/checkout@v4
